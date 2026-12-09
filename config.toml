@@ -3,6 +3,10 @@ title        = "Wouter in 't Veld"
 languageCode = "en-us"
 theme        = "hermit-v2"
 
+# Diagram sources stay next to their rendered SVG in the page bundle but
+# are never published.
+ignoreFiles = ['\.dot$']
+
 PygmentsCodeFences = true
 rssLimit           = 0
 
