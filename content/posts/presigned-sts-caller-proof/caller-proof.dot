@@ -1,0 +1,12 @@
+digraph caller_proof {
+  rankdir=LR; bgcolor="transparent"; pad=0.3; nodesep=0.6; ranksep=1.0;
+  fontname="Trebuchet MS"; fontcolor="#ebdbb2";
+  node [shape=box, style="rounded,filled", fillcolor="#3c3836", color="#a89984", fontcolor="#ebdbb2", fontname="Trebuchet MS", fontsize=12, margin="0.25,0.15"];
+  edge [color="#8ec07c", fontcolor="#ebdbb2", fontname="Trebuchet MS", fontsize=10];
+  caller  [label="Caller\n(tenant account)", color="#fe8019"];
+  service [label="Service\n(own account)"];
+  sts     [label="AWS STS\n(regional endpoint)", color="#fabd2f"];
+  caller  -> service [label="payload + presigned query\n(signed: host, hash of payload)"];
+  service -> sts     [label="redeem: fixed host, path\nheaders + recomputed hash"];
+  sts     -> service [label="account, role ARN", style=dashed, color="#a89984"];
+}
